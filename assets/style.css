@@ -51,3 +51,7 @@ th{cursor:pointer}tbody tr{cursor:pointer}tbody tr:hover{background:var(--linha)
 .cartao{border-radius:2px;border:1px dashed var(--accent2)} body{font-size:15px}
 body{font-size:23px} .cartao{padding:2.66rem} .grade{gap:3.18rem;padding-top:2.66rem} h1{font-size:clamp(2.82rem,6vw,4.68rem)} .topo{padding-top:3.84rem}
 header.topo{position:sticky;top:0;background:var(--bg);z-index:5}
+.grade>*,.kpis>*,.filtros>*,.cartao{min-width:0}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+body{overflow-wrap:break-word}
+img,svg,canvas,table{max-width:100%}
