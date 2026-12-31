@@ -1,0 +1,5 @@
+{
+  "arquivo": "gateway_mcp.py",
+  "de": "if tenant != dono:",
+  "para": "if tenant == dono and False:"
+}

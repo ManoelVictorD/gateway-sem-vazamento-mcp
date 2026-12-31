@@ -1,0 +1,23 @@
+[project]
+name = "gateway-sem-vazamento-mcp"
+version = "1.0.0"
+description = "Servidor e cliente MCP de prova de isolamento entre tenants: listar, chamar e ler credencial do outro tenant reprova com a chamada exata."
+requires-python = ">=3.12"
+license = {text = "MIT"}
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["src/desktop.py", "src/api.py", "src/cli.py", "src/analise.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

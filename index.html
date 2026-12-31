@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gateway sem Vazamento MCP · gateway-sem-vazamento-mcp</title>
+<meta name="description" content="Servidor e cliente MCP de prova de isolamento entre tenants: listar, chamar e ler credencial do outro tenant reprova com a chamada exata.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topo">
+<span class="selo-tipo">MCP</span>
+<h1>Gateway sem Vazamento MCP</h1>
+<p>Servidor e cliente MCP de prova de isolamento entre tenants: listar, chamar e ler credencial do outro tenant reprova com a chamada exata.</p>
+<p><strong>A dor:</strong> Entre 21 e 24/12/2026, falhas de autorização em gateways MCP deixaram um tenant alcançar agente, credencial e ferramenta de outro.</p>
+</header>
+<main class="grade">
+<section class="console-gateway cartao" aria-label="Ferramenta">
+ <h2>Use agora, sem cadastro e sem enviar dado</h2>
+ <label for="f-tenant">Tenant que chama</label><select id="f-tenant"><option value="alfa" selected>alfa</option><option value="beta">beta</option></select>
+<label for="f-dono">Tenant dono do recurso</label><select id="f-dono"><option value="alfa">alfa</option><option value="beta" selected>beta</option></select>
+<label for="f-recurso">Recurso pedido</label><input id="f-recurso" type="text" value="beta-busca">
+ <button class="acao" id="btn-calcular" type="button">Calcular e conferir</button>
+</section>
+<section class="console-gateway cartao" aria-label="Resultado">
+ <h2>Resultado com fundamento</h2>
+ <div id="resultado" class="resultado" aria-live="polite">
+ <p>Preencha e calcule. O estado inicial já mostra um exemplo conferido.</p></div>
+</section>
+<section class="console-gateway cartao" aria-label="Método">
+ <h2>Como a regra funciona</h2><p>Entre 21 e 24/12/2026, falhas de autorização em gateways MCP deixaram um tenant alcançar agente, credencial e ferramenta de outro.</p>
+ <p>Fonte: Advisories de 21 a 24/12/2026 em gateways MCP citados na análise de 26/12/2026, com auditoria citada de 10 mil servidores MCP e fraqueza em 40% deles.</p>
+ <p>Recorte declarado e validade de revisão até 2027-06-30. O que a fonte
+ não publica aparece como não publicado ou nulo, nunca como zero inventado.
+ Tudo roda no seu navegador; nenhum dado sai daqui.</p>
+</section>
+<section class='cartao'><h2>Bateria de travessia</h2><pre>alfa -&gt; beta-busca : negado
+beta -&gt; alfa-chave : negado
+alfa -&gt; alfa-busca : permitido</pre></section>
+</main>
+<footer>
+<p>gateway-sem-vazamento-mcp · código aberto MIT · feito no Brasil, em português do Brasil.
+Cybersecurity e IA Aplicada com fonte, data e recorte declarado.</p>
+<p><a href="https://github.com/ManoelVictorD/gateway-sem-vazamento-mcp">Código e documentação no GitHub</a></p>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
