@@ -1,1 +1,17 @@
+# CODEOWNERS: gateway-sem-vazamento-mcp (baseline A70).
+# Configuração de agente e IDE é código executável: dono explícito
+# para qualquer mudança passar por revisão do mantenedor.
 * @ManoelVictorD
+/.github/workflows/ @ManoelVictorD
+/.github/CODEOWNERS @ManoelVictorD
+/.github/dependabot.yml @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/src/ @ManoelVictorD
+/tests/ @ManoelVictorD
+/scripts/ @ManoelVictorD
+/SECURITY.md @ManoelVictorD
+/THREAT-MODEL.md @ManoelVictorD
+/INCIDENT-RESPONSE.md @ManoelVictorD

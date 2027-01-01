@@ -1,0 +1,8 @@
+# Pre-commit: segredo barrado antes do commit (baseline A45).
+# Uso: pip install pre-commit && pre-commit install
+# O hook roda o Gitleaks sobre o que está staged, antes de cada commit.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

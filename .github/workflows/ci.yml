@@ -135,3 +135,19 @@ jobs:
           python-version: "3.12"
       - name: Drill de rollback com RTO medido
         run: python scripts/drill_rollback.py
+  gate-visual:
+    name: gate-visual axe e regressao
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Gate visual com axe e baselines
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node tests/visual-regression.mjs

@@ -1,0 +1,36 @@
+# Monitoramento de uptime da vitrine do gateway (baseline A28, gratuito).
+# Sem monitoramento, queda do Pages so aparece quando alguem reclama.
+name: Monitoramento (uptime)
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: uptime-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  issues: write
+jobs:
+  uptime:
+    name: uptime health check da vitrine
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Vitrine publicada responde 200
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 https://manoelvictord.github.io/gateway-sem-vazamento-mcp/)
+          echo "Pages: HTTP $code"
+          test "$code" = "200"
+      - name: Abrir issue de alerta se ainda nao houver uma aberta
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Monitoramento: Gateway sem Vazamento MCP fora do ar"
+          abertas=$(gh issue list --search "$titulo in:title state:open" --json number --jq 'length')
+          if [ "$abertas" = "0" ]; then
+            gh issue create --title "$titulo" --body "O monitoramento horario falhou. Ver o run no Actions e checar o deploy do GitHub Pages. Fechar quando a vitrine voltar."
+          else
+            echo "Ja existe issue aberta de alerta: sem duplicar."
+          fi

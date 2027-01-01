@@ -1,0 +1,4 @@
+Contact: https://github.com/ManoelVictorD/gateway-sem-vazamento-mcp/security/advisories/new
+Expires: 2027-06-30T23:59:59.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://manoelvictord.github.io/gateway-sem-vazamento-mcp/.well-known/security.txt

@@ -55,3 +55,14 @@ header.topo{position:sticky;top:0;background:var(--bg);z-index:5}
 pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
 body{overflow-wrap:break-word}
 img,svg,canvas,table{max-width:100%}
+
+.carregando{font-style:italic}
+@media (forced-colors: active){
+  body{background:Canvas;color:CanvasText}
+  .cartao,.resultado{border:1px solid CanvasText;background:Canvas;color:CanvasText}
+  a{color:LinkText}
+  button.acao{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+  .selo-tipo{border-color:Highlight;color:CanvasText}
+  :focus-visible{outline:3px solid Highlight;outline-offset:2px}
+  .erro{color:CanvasText;text-decoration:underline}
+}
